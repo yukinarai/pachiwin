@@ -1,0 +1,20 @@
+# Local development image. Production runs on Vercel, not this image.
+FROM node:20-alpine
+
+# Prisma needs OpenSSL on Alpine.
+RUN apk add --no-cache openssl libc6-compat
+
+WORKDIR /app
+
+# Install dependencies first for better layer caching.
+# (postinstall runs `prisma generate`, so copy the schema too.)
+COPY package.json package-lock.json* ./
+COPY prisma ./prisma
+RUN npm install
+
+# Source is bind-mounted via docker-compose for hot reload; this COPY
+# is a fallback when building without the mount.
+COPY . .
+
+EXPOSE 3000
+CMD ["npm", "run", "dev"]

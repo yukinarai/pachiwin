@@ -1,0 +1,37 @@
+// Prisma schema for the pachinko revenue tracker.
+// Local and production share a single Neon Postgres database.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  // Pooled connection (Neon "-pooler" host) for runtime queries.
+  url       = env("DATABASE_URL")
+  // Direct connection for migrations (prisma migrate dev/deploy).
+  directUrl = env("DIRECT_URL")
+}
+
+enum GameType {
+  PACHINKO // パチンコ
+  SLOT     // パチスロ
+}
+
+model Record {
+  id          String   @id @default(cuid())
+  playedAt    DateTime // 来店日
+  storeName   String // 店舗名
+  machineName String // 機種名
+  gameType    GameType @default(PACHINKO)
+  investment  Int // 投資額（円）
+  payout      Int // 回収額（円）
+  profit      Int // 収支（= payout - investment）
+  memo        String? // メモ
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([playedAt])
+  @@index([storeName])
+  @@index([machineName])
+}
