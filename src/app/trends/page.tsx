@@ -34,12 +34,20 @@ export default async function TrendsPage() {
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-bold text-slate-900">傾向記録</h1>
-        <Link
-          href="/trends/new"
-          className="rounded-md bg-slate-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-700"
-        >
-          ＋ 日次記録を追加
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/trends/dashboard"
+            className="text-sm font-medium text-slate-600 hover:text-slate-900"
+          >
+            傾向ダッシュボードへ →
+          </Link>
+          <Link
+            href="/trends/new"
+            className="rounded-md bg-slate-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-700"
+          >
+            ＋ 日次記録を追加
+          </Link>
+        </div>
       </div>
 
       <section>
