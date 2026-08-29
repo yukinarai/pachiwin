@@ -1,11 +1,20 @@
 ---
 created: "2026-06-17"
 project: "v1.0公開"
-status: in-progress
+status: archived
 tags: [release, deploy]
+superseded_by: "projects/setting-prediction.md"
+archived_date: "2026-07-20"
 ---
 
-# プロジェクト: v1.0公開
+# プロジェクト: v1.0公開（アーカイブ済み）
+
+> **2026-07-20**: プロダクト方針転換（パチスロ設定予想サイトへ）により、本プロジェクトは
+> `projects/setting-prediction.md` に引き継がれ。ゴール（自分専用・非公開）は継続だが、
+> スコープ（収支記録 → 設定予想）が変わったため新プロジェクトとして管理する。
+> Basic認証・Vercelデプロイのチケットはそのまま新プロジェクトに引き継ぎ。
+> deleteRecordエラーガード・収支ロジックのテストチケットは、収支記録機能の扱いが
+> 決まるまで保留（詳細は各チケット参照）。
 
 ## 概要
 pachiwin を Vercel 本番環境に上げ、**自分専用に安全に運用**できる状態にする。

@@ -25,12 +25,15 @@ export default function RootLayout({
               <Link href="/records" className="hover:text-slate-900">
                 記録一覧
               </Link>
+              <Link href="/trends" className="hover:text-slate-900">
+                傾向記録
+              </Link>
             </div>
             <Link
-              href="/records/new"
+              href="/trends/new"
               className="ml-auto rounded-md bg-slate-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-700"
             >
-              ＋ 新規登録
+              ＋ 日次記録
             </Link>
           </nav>
         </header>

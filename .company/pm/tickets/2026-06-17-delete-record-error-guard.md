@@ -1,10 +1,13 @@
 ---
 created: "2026-06-17"
-project: "v1.0公開"
+project: "設定予想サイト"
 assignee: "開発"
-priority: normal
-status: open
+priority: low
+status: on-hold
 ---
+
+> **2026-07-20**: プロダクト方針転換（収支記録 → 設定予想サイトへ全面移行）により保留。
+> 収支記録機能（Record関連）を残す/縮小/撤去するかが決まってから要否を再判断する。
 
 # deleteRecord の DB接続エラーガード修正
 

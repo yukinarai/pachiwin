@@ -35,3 +35,37 @@ model Record {
   @@index([storeName])
   @@index([machineName])
 }
+
+enum TrendStatus {
+  SLUMP // 凹んでる
+  RECOVERED // 回復した
+}
+
+model MachineTrend {
+  id          String      @id @default(cuid())
+  date        DateTime    @db.Date
+  machineType String // 機種名
+  status      TrendStatus
+  memo        String?
+  createdAt   DateTime    @default(now())
+
+  @@unique([date, machineType])
+}
+
+model RecommendedPick {
+  id          String   @id @default(cuid())
+  date        DateTime @db.Date
+  machineType String
+  rating      String? // 外部サイトの評価表記（☆◎◯▲等）
+  source      String? // 参照元（みんパチ／みんレポ 等）
+  memo        String?
+  createdAt   DateTime @default(now())
+
+  @@unique([date, machineType])
+}
+
+model EventDay {
+  id    String   @id @default(cuid())
+  date  DateTime @db.Date @unique
+  label String? // イベント名（あれば）
+}

@@ -1,10 +1,13 @@
 ---
 created: "2026-06-17"
-project: "v1.0公開"
+project: "設定予想サイト"
 assignee: "開発"
-priority: normal
-status: open
+priority: low
+status: on-hold
 ---
+
+> **2026-07-20**: プロダクト方針転換（収支記録 → 設定予想サイトへ全面移行）により保留。
+> aggregate.ts/csv.tsが収支記録機能ごと縮小・撤去されるなら本チケットも不要になる見込み。
 
 # 主要ロジックに最小テスト
 

@@ -1,10 +1,13 @@
 ---
 created: "2026-06-17"
-project: "v1.0公開"
+project: "設定予想サイト"
 assignee: "開発"
 priority: high
 status: open
 ---
+
+> **2026-07-20**: プロダクト方針転換により `設定予想サイト` プロジェクトに引き継ぎ。
+> 内容は変わらず継続。
 
 # Vercel本番デプロイ＆Neon接続確認
 
