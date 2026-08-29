@@ -32,3 +32,6 @@ yarn-error.log*
 
 # prisma
 /prisma/*.db
+
+# 外部サイト（台データオンライン等）のキャプチャ置き場。個人用の一時参照ファイルなのでgit管理しない
+/captures/
