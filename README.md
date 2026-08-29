@@ -70,10 +70,17 @@ docker compose down                         # 停止
 3. Vercel の **Storage / Integrations** から **Neon** を接続（または手動で環境変数を設定）:
    - `DATABASE_URL`（pooled）
    - `DIRECT_URL`（direct）
+   - `BASIC_AUTH_USER` / `BASIC_AUTH_PASSWORD`（後述のBasic認証用）
 4. デプロイ。`build` スクリプトが `prisma generate && prisma migrate deploy && next build` を実行し、
    マイグレーションが本番 DB に自動適用されます。
 
 > Vercel の関数リージョンはデフォルトのままで構いません（DB がシンガポールのため）。
+
+## 4. アクセス保護（Basic認証）
+
+`src/middleware.ts` で全ルートにHTTP Basic認証をかけている。ユーザー名・パスワードは
+`BASIC_AUTH_USER` / `BASIC_AUTH_PASSWORD` の環境変数で管理し、ローカルの `.env` と
+Vercelの環境変数の両方に設定が必要（片方でも未設定だと常に401を返す＝フェイルクローズ）。
 
 ---
 
